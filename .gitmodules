@@ -1,0 +1,4 @@
+[submodule "libs/fastposit"]
+	path = libs/fastposit
+	url = https://github.com/j0nny16/fastposit.git
+	branch = main
