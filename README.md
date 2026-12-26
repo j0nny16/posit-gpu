@@ -71,3 +71,7 @@ networks. The file `kernels.hpp` is generated from `kernels/` by CMake.
 | `checks.hpp`, `measure.hpp`, `main.cpp` | the test program |
 | `common/` | a small wrapper around OpenCL |
 | `include/CL/` | the headers of OpenCL by Khronos (Apache 2.0) |
+
+## License
+
+MIT, see [LICENSE](LICENSE). The headers of OpenCL in `include/CL/` are under the Apache License 2.0.
