@@ -129,7 +129,9 @@ kernel __attribute__((reqd_work_group_size(PACK, PACK, 1))) void pack(global con
 #endif
 	}
 	if (nar) atomic_or(known + CUT, NAR_IN_LINE);
-	if (q < quads) {
+	// the lines go on to a multiple of PACK. With fewer lines in a panel there can be a panel that is none, behind the last
+	// one: its place belongs to the next plane
+	if (q < quads && panel * height < lines) {
 		out += (size_t)(panel * quads + q) * height + place;
 		ALL for (int plane = 0; plane < PLANES; ++plane) {
 			const int p = first_digit[plane], s = second_digit[plane];

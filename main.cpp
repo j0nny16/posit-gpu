@@ -172,7 +172,13 @@ static int run(int argc, char** argv) {
 		report.line();
 		report.line(about_checks);
 		for (const auto& f : some) {
-			if (products) { f->open(set, Engine::planes); check_products(*f, Engine::planes, team, report, quick); f->close(); }
+			if (products) {
+				f->open(set, Engine::planes); check_products(*f, Engine::planes, team, report, quick); f->close();
+				// and with half the rows in a panel: then the last panel can be only half of a group of the kernel "pack"
+				Settings narrow = set;
+				for (Shape* const s : { &narrow.planes, &narrow.one_plane }) { s->rows = 8; s->blocks = false; }
+				f->open(narrow, Engine::planes); check_products(*f, Engine::planes, team, report, true); f->close();
+			}
 			if (trajectories && f->has_trajectories()) { f->open_trajectories(set); check_trajectories(*f, team, report, quick); f->close_trajectories(); }
 		}
 	}
