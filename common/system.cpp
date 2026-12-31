@@ -21,6 +21,8 @@ bool stay_on(int cpu) {
 #if defined(__linux__) && !defined(_GNU_SOURCE)
 #define _GNU_SOURCE
 #endif
+#include <cstdlib>
+#include <cstring>
 #include <dlfcn.h>
 #if defined(__linux__)
 #include <sched.h>
@@ -28,6 +30,12 @@ bool stay_on(int cpu) {
 
 void* opencl_function(const char* name) {
 	static void* const library = [] {
+#if defined(__GLIBC__)
+		// POSIT_OPENCL=own: with libraries of its own, for programs that have already loaded others of the same name. The
+		// ROCm in LibTorch hides the one of the system, and then OpenCL of AMD finds no platform
+		const char* const wish = std::getenv("POSIT_OPENCL");
+		if (wish != nullptr && std::strcmp(wish, "own") == 0) return dlmopen(LM_ID_NEWLM, "libOpenCL.so.1", RTLD_NOW);
+#endif
 		for (const char* file : { "libOpenCL.so.1", "libOpenCL.so", "/System/Library/Frameworks/OpenCL.framework/OpenCL" })
 			if (void* p = dlopen(file, RTLD_NOW)) return p;
 		return static_cast<void*>(nullptr);
